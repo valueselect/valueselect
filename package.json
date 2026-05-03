@@ -1,0 +1,41 @@
+{
+  "name": "vs-market-pulse",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Value Select Market Pulse: signal collection, labeling, and daily digest engine.",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "start": "node dist/cli.js",
+    "dev": "tsx src/cli.ts",
+    "migrate": "tsx src/db/migrate.ts",
+    "collect:reddit": "tsx src/collectors/reddit/run.ts",
+    "label": "tsx src/labeler/run.ts",
+    "digest:daily": "tsx src/digest/daily.ts",
+    "digest:weekly": "tsx src/digest/weekly.ts",
+    "digest:monthly": "tsx src/digest/monthly.ts",
+    "feedback:intake": "tsx src/feedback/intake.ts",
+    "scheduler": "tsx src/scheduler.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test --import tsx 'src/**/*.test.ts'"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.40.0",
+    "dotenv": "^16.4.5",
+    "node-cron": "^3.0.3",
+    "nodemailer": "^6.9.16",
+    "pg": "^8.13.1",
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "@types/node": "^22.7.5",
+    "@types/node-cron": "^3.0.11",
+    "@types/nodemailer": "^6.4.16",
+    "@types/pg": "^8.11.10",
+    "tsx": "^4.19.2",
+    "typescript": "^5.6.3"
+  }
+}
